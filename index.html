@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muniza • #AhNiza Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #160618;
+      --bg-mid: #2c0b24;
+      --crimson: #8f1637;
+      --rose: #e14b76;
+      --gold: #f4c88b;
+      --cream: #fff5f7;
+      --text-soft: #f5dce5;
+      --card-bg: rgba(39, 10, 34, 0.86);
+      --border-gold: rgba(244, 200, 139, 0.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: radial-gradient(circle at top, #471134 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, rgba(255, 128, 166, 0.55), rgba(143, 22, 55, 0.25));
+      animation: fall linear infinite;
+    }
+
+    .burst-heart {
+      position: fixed;
+      bottom: -24px;
+      font-size: 1.35rem;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatUp 2.4s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-92vh) scale(1.35); opacity: 0; }
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.65s ease;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 0 32px rgba(244, 200, 139, 0.06);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 7vw, 4rem);
+      color: var(--gold);
+      line-height: 1.15;
+      text-shadow: 0 6px 24px rgba(225, 75, 118, 0.35);
+    }
+
+    .serif-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.45rem, 3.8vw, 2.05rem);
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      max-width: 560px;
+      margin: 0 auto 22px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 460px;
+      margin: 22px auto 24px;
+    }
+
+    .time-box {
+      background: rgba(20, 4, 20, 0.72);
+      border: 1px solid rgba(244, 200, 139, 0.3);
+      border-radius: 16px;
+      padding: 14px 6px;
+    }
+    .time-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .time-lbl {
+      font-size: 0.72rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 200, 139, 0.55);
+      background: linear-gradient(135deg, var(--crimson), var(--rose));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 26px rgba(143, 22, 55, 0.45);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(225, 75, 118, 0.55); }
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold);
+      box-shadow: none;
+    }
+
+    .secret-tap {
+      margin-top: 22px;
+      font-size: 0.85rem;
+      letter-spacing: 1.6px;
+      color: rgba(244, 200, 139, 0.72);
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+    }
+
+    /* Ribbon Gift Box */
+    .ribbon-stage {
+      position: relative;
+      width: 190px;
+      height: 170px;
+      margin: 18px auto 16px;
+      cursor: pointer;
+    }
+    .gift-base {
+      position: absolute;
+      bottom: 0;
+      left: 15px;
+      width: 160px;
+      height: 120px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #9c143b, #5e0824);
+      border: 2px solid var(--gold);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+    .gift-lid {
+      position: absolute;
+      top: 16px;
+      left: 6px;
+      width: 178px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #c62354, #7e0e32);
+      border: 2px solid var(--gold);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .ribbon-v {
+      position: absolute;
+      inset: 0;
+      width: 28px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #ffe3b3, #d89b48);
+    }
+    .ribbon-h {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 24px;
+      margin-top: -12px;
+      background: linear-gradient(90deg, #d89b48, #ffe3b3, #d89b48);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .ribbon-stage.step-1 .ribbon-h { opacity: 0.35; transform: scaleX(0.92); }
+    .ribbon-stage.step-2 .ribbon-h { opacity: 0; transform: scaleX(0); }
+    .ribbon-stage.open .gift-lid { transform: translateY(-70px) rotate(-14deg); opacity: 0; }
+
+    .progress-bar {
+      width: 260px;
+      height: 8px;
+      margin: 12px auto 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    /* Section Stepper */
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .step-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      border: 1px solid rgba(244, 200, 139, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .step-pill.active {
+      background: linear-gradient(135deg, var(--crimson), var(--rose));
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* Keepsake Cards (Roman Urdu) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+      text-align: left;
+    }
+    .keepsake-card {
+      min-height: 158px;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(244, 200, 139, 0.35);
+      background: linear-gradient(160deg, rgba(110, 18, 52, 0.55), rgba(29, 7, 29, 0.92));
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    .keepsake-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .keepsake-card .front-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      color: var(--gold);
+    }
+    .keepsake-card .hint {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-top: 6px;
+    }
+    .keepsake-card .back-text {
+      display: none;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--cream);
+    }
+    .keepsake-card.revealed {
+      background: linear-gradient(160deg, rgba(64, 13, 44, 0.95), rgba(25, 6, 25, 0.96));
+      border-color: var(--gold);
+    }
+    .keepsake-card.revealed .front-label,
+    .keepsake-card.revealed .hint { display: none; }
+    .keepsake-card.revealed .back-text { display: block; }
+
+    /* 3D Envelope (Roman Urdu) */
+    .envelope-wrap {
+      max-width: 540px;
+      margin: 18px auto 0;
+    }
+    .envelope {
+      position: relative;
+      background: linear-gradient(155deg, #7f1436, #470920);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 28px 22px;
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+    }
+    .wax-seal {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff6b93, #870c2f);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: #fff6e5;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+    }
+    .letter-paper {
+      display: none;
+      margin-top: 18px;
+      text-align: left;
+      background: #fff7f8;
+      color: #2b0d1e;
+      border-radius: 20px;
+      padding: 28px 24px;
+      border: 1px solid rgba(143, 22, 55, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      line-height: 1.85;
+      font-size: 1rem;
+    }
+    .letter-paper.open { display: block; animation: fadeUp 0.5s ease; }
+    .letter-paper h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: #8f1637;
+      margin-bottom: 8px;
+    }
+    .letter-paper p { margin-bottom: 13px; }
+    .letter-sign {
+      margin-top: 16px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #6b0f2a;
+      font-weight: 600;
+    }
+
+    /* Cake */
+    .cake-area {
+      margin: 18px auto;
+      max-width: 340px;
+    }
+    .cake-tier {
+      margin: 0 auto;
+      border-radius: 16px 16px 10px 10px;
+      background: linear-gradient(180deg, #f39ab6, #9e1b44);
+      border: 2px solid var(--gold);
+      height: 76px;
+      width: 220px;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    }
+    .candles {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 8px;
+    }
+    .candle {
+      width: 12px;
+      height: 36px;
+      border-radius: 6px;
+      background: linear-gradient(#fff4d6, #e6a85c);
+      position: relative;
+    }
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle, #fffbe6 20%, #ffae34 65%, #ff4d6d 100%);
+      animation: flicker 0.25s infinite alternate;
+    }
+    .candles.blown .flame { display: none; }
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(0.92); }
+      to { transform: translateX(-50%) scale(1.08); }
+    }
+
+    /* Quiz (Roman Urdu) */
+    .quiz-box {
+      max-width: 560px;
+      margin: 16px auto 0;
+      text-align: left;
+    }
+    .quiz-q {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.22rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .options { display: grid; gap: 10px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 200, 139, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--cream);
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .opt-btn:hover { background: rgba(225, 75, 118, 0.24); border-color: var(--gold); }
+    .opt-btn.picked { background: linear-gradient(135deg, var(--crimson), var(--rose)); border-color: var(--gold); }
+
+    .promise-card {
+      display: none;
+      margin-top: 22px;
+      padding: 26px 22px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(143, 22, 55, 0.52), rgba(28, 6, 28, 0.95));
+      border: 1.5px solid var(--gold);
+      text-align: center;
+    }
+    .promise-card.show { display: block; animation: fadeUp 0.55s ease; }
+
+    /* Teddy & Celebrate Together */
+    .teddy-box {
+      margin: 18px auto 12px;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 209, 223, 0.24), rgba(143, 22, 55, 0.32));
+      border: 1.5px solid rgba(244, 200, 139, 0.55);
+      display: grid;
+      place-items: center;
+      font-size: 4.1rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      user-select: none;
+    }
+    .teddy-box:hover { transform: scale(1.06); }
+    .teddy-box.hugged { transform: scale(1.14) rotate(-4deg); box-shadow: 0 0 36px rgba(244, 200, 139, 0.45); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(31, 7, 29, 0.95);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      z-index: 50;
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      pointer-events: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" id="petals"></div>
+
+  <main class="container">
+    <!-- LOCK SCREEN -->
+    <section class="screen active" id="lockScreen">
+      <div class="glass-card">
+        <div class="script-title">For Muniza</div>
+        <h1 class="serif-heading">1st January 2027 • Midnight Lock</h1>
+        <p class="subtitle">
+          A little surprise is waiting for the clock to strike twelve. Tap below when midnight arrives.
+        </p>
+
+        <div class="countdown-grid">
+          <div class="time-box"><div class="time-num" id="cdDays">00</div><div class="time-lbl">Days</div></div>
+          <div class="time-box"><div class="time-num" id="cdHours">00</div><div class="time-lbl">Hours</div></div>
+          <div class="time-box"><div class="time-num" id="cdMins">00</div><div class="time-lbl">Minutes</div></div>
+          <div class="time-box"><div class="time-num" id="cdSecs">00</div><div class="time-lbl">Seconds</div></div>
+        </div>
+
+        <button class="btn" id="lockOpenBtn" type="button">Unlock Surprise</button>
+        <div id="previewHolder" style="margin-top:14px;"></div>
+        <br />
+        <span class="secret-tap" id="secretTap">#AhNiza Forever</span>
+      </div>
+    </section>
+
+    <!-- STEP 1: RIBBON GIFT UNWRAP -->
+    <section class="screen" id="giftScreen">
+      <div class="glass-card">
+        <div class="script-title">Happy Birthday, Muniza</div>
+        <h2 class="serif-heading">1st January 2027 • Unwrap Your Gift</h2>
+        <p class="subtitle">Tap the ribbon three times to untie your birthday surprise.</p>
+
+        <div class="ribbon-stage" id="ribbonStage" role="button" tabindex="0" aria-label="Unwrap ribbon gift">
+          <div class="gift-base"><div class="ribbon-v"></div></div>
+          <div class="ribbon-h"></div>
+          <div class="gift-lid"><div class="ribbon-v"></div></div>
+        </div>
+
+        <div class="progress-bar"><div class="progress-fill" id="ribbonBar"></div></div>
+        <p class="subtitle" id="ribbonStatus" style="margin-bottom:16px;">Tap 1 of 3: Untie the silk bow</p>
+        <button class="btn" id="enterJourneyBtn" type="button" style="display:none;">Enter Your Surprise</button>
+      </div>
+    </section>
+
+    <!-- MAIN JOURNEY -->
+    <section class="screen" id="journeyScreen">
+      <div class="stepper">
+        <button class="step-pill active" data-tab="cardsTab" type="button">1. Keepsake Cards</button>
+        <button class="step-pill" data-tab="letterTab" type="button">2. Love Letter</button>
+        <button class="step-pill" data-tab="cakeTab" type="button">3. Birthday Cake</button>
+        <button class="step-pill" data-tab="quizTab" type="button">4. #AhNiza Quiz</button>
+      </div>
+
+      <!-- TAB 1: KEEPSAKE CARDS (ROMAN URDU) -->
+      <div class="glass-card tab-panel" id="cardsTab">
+        <h2 class="serif-heading">Dil Ki Chhoti Chhoti Baatein</h2>
+        <p class="subtitle">Har card par tap karein — <span id="cardCounter">0 / 6</span> khul chuke hain.</p>
+        <div class="cards-grid" id="cardsGrid"></div>
+        <div class="nav-row">
+          <span></span>
+          <button class="btn" onclick="switchTab('letterTab')" type="button">Next: Love Letter</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: LOVE LETTER (ROMAN URDU) -->
+      <div class="glass-card tab-panel" id="letterTab" style="display:none;">
+        <h2 class="serif-heading">Aap Ke Naam Ek Khat</h2>
+        <p class="subtitle">Seal par tap karein aur sukoon se parhein.</p>
+
+        <div class="envelope-wrap">
+          <div class="envelope" id="envelopeBtn">
+            <div class="wax-seal">#AhNiza</div>
+            <div style="font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--gold);">
+              Tap to Open / Close Letter
+            </div>
+          </div>
+
+          <div class="letter-paper" id="letterPaper">
+            <h3>Meri Jaan Muniza,</h3>
+            <p>
+              Salgirah bohot bohot mubarak ho. Main aaj bas itna kehna chahta hoon ke aap meri zindagi ka sab se khoobsurat hissa hain — sirf lafzon mein nahi, balkay apni har dua aur har khamoshi mein main aapko apni shareek-e-hayat manta hoon.
+            </p>
+            <p>
+              Jab din bhar ki thakan hoti hai, to aapki ek muskurahat aur aapka naam hi sab kuch halka kar deta hai. Aapki izzat, aapki fikr, aur aapka saath mere liye kisi nemat se kam nahi.
+            </p>
+            <p>
+              Allah kare aapka har saal sehat, sukoon, aur un khushiyon se bhara ho jin ki aap sach mein haqdaar hain. Main hamesha aapke saath khara hoon, har mod par.
+            </p>
+            <div class="letter-sign">Hamesha aapka, Ahmer</div>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn secondary" onclick="switchTab('cardsTab')" type="button">Back</button>
+          <button class="btn" onclick="switchTab('cakeTab')" type="button">Next: Birthday Cake</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: CAKE -->
+      <div class="glass-card tab-panel" id="cakeTab" style="display:none;">
+        <h2 class="serif-heading">Make a Wish</h2>
+        <p class="subtitle">Blow out the candles and let your prayer rise.</p>
+
+        <div class="cake-area">
+          <div class="candles" id="candles">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+          </div>
+          <div class="cake-tier"></div>
+        </div>
+
+        <p class="subtitle" id="cakeMsg" style="margin-top:14px;">
+          Allah aapki har achhi dua poori kare aur aapki zindagi mein hamesha barkat rakhe.
+        </p>
+        <button class="btn" id="blowBtn" type="button">Blow the Candles</button>
+
+        <div class="nav-row">
+          <button class="btn secondary" onclick="switchTab('letterTab')" type="button">Back</button>
+          <button class="btn" onclick="switchTab('quizTab')" type="button">Next: #AhNiza Quiz</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: ROMANTIC QUIZ + PROMISE + TEDDY GIFT -->
+      <div class="glass-card tab-panel" id="quizTab" style="display:none;">
+        <h2 class="serif-heading">#AhNiza Dil Ka Sawal</h2>
+        <p class="subtitle">Aakhir mein aapke liye ek chhota sa waada aur teddy gift khulega.</p>
+
+        <div class="quiz-box" id="quizBox"></div>
+
+        <div class="promise-card" id="promiseCard">
+          <div class="script-title" style="font-size:2.4rem;">Mera Waada</div>
+          <p class="subtitle" style="margin-top:10px; margin-bottom:0;">
+            Chahe waqt kaisa bhi ho, main aapka haath kabhi nahi chhorunga. Aap meri wife, meri dua, aur meri sab se pyari manzil hain — aaj bhi, kal bhi, hamesha.
+          </p>
+
+          <div class="teddy-box" id="teddyGift" role="button" tabindex="0" aria-label="Teddy gift hug">🧸</div>
+          <p class="subtitle" id="teddyMsg" style="margin-bottom:16px;">
+            Teddy par tap karein — ye chhota sa hug meri taraf se aapke liye hai.
+          </p>
+          <button class="btn" id="celebrateBtn" type="button">Celebrate Together</button>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn secondary" onclick="switchTab('cakeTab')" type="button">Back</button>
+          <span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const TARGET_TIME = new Date('2027-01-01T00:00:00+05:00').getTime();
+    let previewUnlocked = false;
+    let secretTaps = 0;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function spawnHearts(count = 16) {
+      const icons = ['💖', '🌹', '✨', '🧸', '💕'];
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('div');
+        h.className = 'burst-heart';
+        h.textContent = icons[i % icons.length];
+        h.style.left = (8 + Math.random() * 84) + 'vw';
+        h.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+        h.style.animationDelay = (Math.random() * 0.45) + 's';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 3500);
+      }
+    }
+
+    function updateCountdown() {
+      const diff = Math.max(0, TARGET_TIME - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+      if (diff === 0 && !previewUnlocked && document.getElementById('lockScreen').classList.contains('active')) {
+        showScreen('giftScreen');
+      }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    document.getElementById('lockOpenBtn').addEventListener('click', () => {
+      if (Date.now() >= TARGET_TIME || previewUnlocked) {
+        showScreen('giftScreen');
+      } else {
+        showToast('Thoda sabr karein Meri Jaan, ye raat 12 baje khulega.');
+      }
+    });
+
+    document.getElementById('secretTap').addEventListener('click', () => {
+      secretTaps += 1;
+      if (secretTaps >= 5 && !document.getElementById('previewBtn')) {
+        const btn = document.createElement('button');
+        btn.id = 'previewBtn';
+        btn.type = 'button';
+        btn.className = 'btn secondary';
+        btn.textContent = 'Preview Mode: Open Now';
+        btn.onclick = () => { previewUnlocked = true; showScreen('giftScreen'); };
+        document.getElementById('previewHolder').appendChild(btn);
+        showToast('Preview unlocked');
+      }
+    });
+
+    // Ribbon unwrap
+    let ribbonTaps = 0;
+    const ribbonStage = document.getElementById('ribbonStage');
+    const ribbonBar = document.getElementById('ribbonBar');
+    const ribbonStatus = document.getElementById('ribbonStatus');
+    const enterJourneyBtn = document.getElementById('enterJourneyBtn');
+
+    function handleRibbonTap() {
+      if (ribbonTaps >= 3) return;
+      ribbonTaps += 1;
+      ribbonBar.style.width = (ribbonTaps / 3) * 100 + '%';
+      if (ribbonTaps === 1) {
+        ribbonStage.classList.add('step-1');
+        ribbonStatus.textContent = 'Tap 2 of 3: Silk ribbon loosening...';
+      } else if (ribbonTaps === 2) {
+        ribbonStage.classList.add('step-2');
+        ribbonStatus.textContent = 'Tap 3 of 3: One last tap to lift the lid...';
+      } else {
+        ribbonStage.classList.add('open');
+        ribbonStatus.textContent = 'Unlocked for Muniza.';
+        enterJourneyBtn.style.display = 'inline-flex';
+      }
+    }
+    ribbonStage.addEventListener('click', handleRibbonTap);
+    enterJourneyBtn.addEventListener('click', () => showScreen('journeyScreen'));
+
+    // Tabs
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+      document.querySelectorAll('.step-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+    }
+    document.querySelectorAll('.step-pill').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Keepsake Cards (Roman Urdu)
+    const keepsakes = [
+      { title: 'Card 01', text: 'Aapki awaaz mein jo sukoon hai, wo kisi aur cheez mein nahi milta.' },
+      { title: 'Card 02', text: 'Aap meri zindagi ki wo dua hain jo maine dil se mangi thi.' },
+      { title: 'Card 03', text: 'Ghar ka matlab ab deewarein nahi, bas aapka hona hai.' },
+      { title: 'Card 04', text: 'Aapki chhoti si narazgi bhi mujhe yaad dilati hai ke aap kitni khaas hain.' },
+      { title: 'Card 05', text: 'Har mushkil mein aapka bharosa meri sab se bari taqat hai.' },
+      { title: 'Card 06', text: 'Aap meri wife hain — aur ye baat soch kar hi dil bhar aata hai.' }
+    ];
+    let revealedCount = 0;
+    const cardsGrid = document.getElementById('cardsGrid');
+    keepsakes.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'keepsake-card';
+      card.innerHTML = `<div class="front-label">${item.title}</div><div class="hint">Tap to read</div><div class="back-text">${item.text}</div>`;
+      card.addEventListener('click', () => {
+        if (!card.classList.contains('revealed')) {
+          card.classList.add('revealed');
+          revealedCount += 1;
+          document.getElementById('cardCounter').textContent = `${revealedCount} / 6`;
+        }
+      });
+      cardsGrid.appendChild(card);
+    });
+
+    // Letter
+    const letterPaper = document.getElementById('letterPaper');
+    document.getElementById('envelopeBtn').addEventListener('click', () => {
+      letterPaper.classList.toggle('open');
+    });
+
+    // Cake
+    document.getElementById('blowBtn').addEventListener('click', () => {
+      document.getElementById('candles').classList.add('blown');
+      document.getElementById('cakeMsg').textContent = 'Ameen. Aapki har khushi aur har dua qubool ho.';
+      showToast('Wish sent to the skies');
+    });
+
+    // Romantic Roman Urdu Quiz
+    const quizData = [
+      {
+        q: '1. Mere liye aap sab se pehle kya hain?',
+        opts: ['Meri shareek-e-hayat aur dil ka sukoon', 'Sirf ek achi dost', 'Ek purani yaad'],
+        pickMsg: 'Bilkul yehi sach hai.'
+      },
+      {
+        q: '2. Jab din bhar ke baad humari baat hoti hai, to kaisa lagta hai?',
+        opts: ['Jaise poori duniya ka shor tham gaya ho', 'Bas routine ki baat', 'Jaldi khatam honi chahiye'],
+        pickMsg: 'Aapke saath waqt tham jata hai.'
+      },
+      {
+        q: '3. #AhNiza ka asli matlab kya hai?',
+        opts: ['Do dil, ek dua, aur umar bhar ka saath', 'Sirf ek hashtag', 'Ek chhota sa mazak'],
+        pickMsg: 'Hamesha ke liye.'
+      },
+      {
+        q: '4. Aaj ki raat ke baad mera sab se bara khwab kya hai?',
+        opts: ['Aapke saath har subah aur har salgirah muskurate hue guzarna', 'Kuch khaas nahi', 'Bas jaldi sona'],
+        pickMsg: 'Ab aapke liye mera waada aur teddy khul chuka hai.'
+      }
+    ];
+    let qIndex = 0;
+    const quizBox = document.getElementById('quizBox');
+
+    function renderQuiz() {
+      const item = quizData[qIndex];
+      quizBox.innerHTML = `<div class="quiz-q">${item.q}</div><div class="options"></div>`;
+      const optsEl = quizBox.querySelector('.options');
+      item.opts.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          btn.classList.add('picked');
+          showToast(item.pickMsg);
+          setTimeout(() => {
+            qIndex += 1;
+            if (qIndex < quizData.length) {
+              renderQuiz();
+            } else {
+              quizBox.innerHTML = '<p class="subtitle" style="margin:0;">Sab sawalon ke saath aapka tohfa poora hua.</p>';
+              document.getElementById('promiseCard').classList.add('show');
+            }
+          }, 550);
+        });
+        optsEl.appendChild(btn);
+      });
+    }
+    renderQuiz();
+
+    // Teddy & Celebrate Together
+    const teddyGift = document.getElementById('teddyGift');
+    teddyGift.addEventListener('click', () => {
+      teddyGift.classList.add('hugged');
+      document.getElementById('teddyMsg').textContent = 'Ye teddy aapke paas rahega — jab bhi yaad aaye, samajh lein main saath hoon.';
+      spawnHearts(12);
+      showToast('Warm hug sent to Muniza');
+      setTimeout(() => teddyGift.classList.remove('hugged'), 550);
+    });
+
+    document.getElementById('celebrateBtn').addEventListener('click', () => {
+      spawnHearts(28);
+      showToast('Happy Birthday Muniza • #AhNiza Forever');
+    });
+
+    // Floating petals
+    const petalsLayer = document.getElementById('petals');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const size = 10 + Math.random() * 12;
+      p.style.width = size + 'px';
+      p.style.height = size * 0.72 + 'px';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (9 + Math.random() * 9) + 's';
+      p.style.animationDelay = (-Math.random() * 12) + 's';
+      petalsLayer.appendChild(p);
+    }
+  </script>
+</body>
+</html>
